@@ -15,7 +15,7 @@ Neovim plugin for Unity projects. Generates `.sln` and `.csproj` files from Unit
 ```lua
 {
 	"Sundure/nunity.nvim",
-	build = "chmod +x bin/nunity-open",
+	build = "chmod +x bin/nunity-open.sh",
 	opts = {},
 }
 ```
@@ -23,7 +23,7 @@ Neovim plugin for Unity projects. Generates `.sln` and `.csproj` files from Unit
 ### Manual / Local
 
 ```bash
-chmod +x /path/to/NUnity/bin/nunity-open
+chmod +x /path/to/nunity.nvim/bin/nunity-open.sh
 ```
 
 ## Unity Setup
@@ -31,10 +31,8 @@ chmod +x /path/to/NUnity/bin/nunity-open
 1. Open any file inside your Unity project in Neovim and run `:UnityExternalEditorInfo`.
 2. In Unity, open `Edit -> Preferences -> External Tools`.
 3. Set:
-   - **External Script Editor:** `/path/to/NUnity/bin/nunity-open`
+   - **External Script Editor:** `/path/to/nunity.nvim/bin/nunity-open`
    - **External Script Editor Args:** `$(File) $(Line) $(Column)`
-
-Do not wrap `$(File)` in quotes on Linux. Unity passes arguments directly without a shell, so quotes become part of the filename. `nunity-open` already handles paths with spaces.
 
 ## Configuration
 
@@ -57,7 +55,7 @@ require("nunity").setup({
 
 ### Terminals
 
-If no Neovim instance is running for the project when you double-click a file in Unity, `nunity-open` opens Neovim in a new terminal window. Terminal settings are saved to `<stdpath("data")>/nunity.json` on `setup()` so the launcher can read them before Neovim starts.
+If no Neovim instance is running for the project when you double-click a file in Unity, `nunity-open.sh` opens Neovim in a new terminal window. Terminal settings are saved to `<stdpath("data")>/nunity.json` on `setup()` so the launcher can read them before Neovim starts.
 
 Resolution order:
 
@@ -106,8 +104,8 @@ Placeholders for `args`:
 
 - **`Library/Bee/artifacts not found`**: Open the project in Unity once and wait for script compilation to finish.
 - **C# LSP does not attach after double-clicking from Unity**: Run `:lua print(vim.fn.getcwd(), vim.fn.exepath("dotnet"))` inside the opened Neovim window. `cwd` should be the Unity project root, and `dotnet` should point to your SDK binary. Make sure `PATH` and `DOTNET_ROOT` are exported in your shell config.
-- **Double-click in Unity does nothing**: Check that `bin/nunity-open` is executable (`chmod +x`), then test it directly in a terminal to see stderr output:
+- **Double-click in Unity does nothing**: Check that `bin/nunity-open.sh` is executable (`chmod +x`), then test it directly in a terminal to see stderr output:
   ```bash
-  /path/to/NUnity/bin/nunity-open /path/to/Project/Assets/Scripts/Player.cs 10 1
+  /path/to/NUnity/bin/nunity-open.sh /path/to/Project/Assets/Scripts/Player.cs 10 1
   ```
 
